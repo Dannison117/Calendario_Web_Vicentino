@@ -1,0 +1,915 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f8;
+    color: #243447;
+}
+
+.encabezado {
+    background-color: #173d65;
+    color: white;
+    text-align: center;
+    padding: 30px 15px 0;
+}
+
+.institucion h1 {
+    font-size: 20px;
+    letter-spacing: 3px;
+}
+
+.institucion h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.institucion p {
+    color: #e2eaf2;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    padding: 25px 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #e5bd55;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #e5edf5;
+}
+
+.bienvenida h2 {
+    font-size: 30px;
+    color: #173d65;
+    margin-bottom: 20px;
+}
+
+.bienvenida p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.modulos {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 20px;
+    flex-wrap: wrap;
+}
+
+.tarjeta {
+    background-color: white;
+    width: 380px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+}
+
+.icono {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.tarjeta h2 {
+    color: #173d65;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #173d65;
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background-color: #285c8c;
+}
+
+.proposito {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #e5edf5;
+}
+
+.proposito h2 {
+    color: #173d65;
+    margin-bottom: 15px;
+}
+
+.proposito p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+footer {
+    background-color: #173d65;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .institucion h2 {
+        font-size: 22px;
+    }
+
+    .bienvenida h2 {
+        font-size: 24px;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .tarjeta {
+        width: 100%;
+    }
+}
+
+
+/* ===== CALENDARIO CIVICO ===== */
+
+.contenedor-calendario {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.titulo-calendario {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-calendario h2 {
+    color: #173d65;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.titulo-calendario p {
+    line-height: 1.6;
+}
+
+.calendario {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+}
+
+.navegacion-meses {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.navegacion-meses h2 {
+    color: #173d65;
+    font-size: 28px;
+}
+
+.navegacion-meses button {
+    background: #173d65;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.navegacion-meses button:hover {
+    background: #285c8c;
+}
+
+.instruccion {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.dias-semana,
+.dias-calendario {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.dias-semana {
+    margin-bottom: 10px;
+}
+
+.dias-semana span {
+    text-align: center;
+    color: #173d65;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.dias-calendario button {
+    min-height: 65px;
+    border: 1px solid #dce3eb;
+    background: #f7f9fb;
+    border-radius: 8px;
+    font-size: 17px;
+    color: #243447;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.dias-calendario button:hover {
+    background: #e5edf5;
+    border-color: #173d65;
+}
+
+.dias-calendario button.fecha-importante {
+    background: #f9e7b5;
+    border: 2px solid #d6a52a;
+    color: #173d65;
+    font-weight: bold;
+}
+
+.dias-calendario button.fecha-importante:hover {
+    background: #f1d58b;
+}
+
+.dias-calendario button:focus-visible,
+.navegacion-meses button:focus-visible {
+    outline: 3px solid #3989c9;
+    outline-offset: 3px;
+}
+
+.leyenda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.punto {
+    width: 15px;
+    height: 15px;
+    background: #f9e7b5;
+    border: 2px solid #d6a52a;
+    border-radius: 4px;
+}
+
+.informacion-fecha {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #d6a52a;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.informacion-fecha h3 {
+    color: #173d65;
+    margin-bottom: 12px;
+}
+
+.informacion-fecha p {
+    line-height: 1.7;
+}
+
+.informacion-fecha h4 {
+    color: #285c8c;
+    margin: 12px 0 8px;
+}
+
+.volver {
+    text-align: center;
+    margin: 30px 0;
+}
+
+@media (max-width: 600px) {
+
+    .calendario {
+        padding: 15px;
+    }
+
+    .dias-semana,
+    .dias-calendario {
+        gap: 5px;
+    }
+
+    .dias-calendario button {
+        min-height: 45px;
+        font-size: 14px;
+    }
+
+    .navegacion-meses h2 {
+        font-size: 22px;
+    }
+
+    .navegacion-meses button {
+        padding: 10px 14px;
+    }
+
+}
+
+.etiqueta-dias {
+    text-align: center;
+    color: #173d65;
+    font-weight: bold;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+
+/* Celebraciones con fechas variables */
+
+.celebraciones-variables {
+    margin-top: 20px;
+    display: grid;
+    gap: 14px;
+}
+
+.evento-variable {
+    background: #fff8e6;
+    border: 1px solid #e7cf8e;
+    border-left: 4px solid #d6a52a;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.evento-variable h4 {
+    color: #173d65;
+    margin: 10px 0;
+}
+
+.evento-variable p {
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+.etiqueta-variable {
+    display: inline-block;
+    background: #d6a52a;
+    color: #173d65;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+
+/* ASISTENTE DE INTELIGENCIA ARTIFICIAL */
+
+.contenedor-asistente {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.contenedor-asistente h2 {
+    color: #173d65;
+    text-align: center;
+}
+
+.chat {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.conversacion {
+    height: 350px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f5f7fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.mensaje {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.asistente {
+    background: #e5edf7;
+    color: #173d65;
+}
+
+.usuario {
+    background: #173d65;
+    color: white;
+    margin-left: auto;
+}
+
+.entrada-chat {
+    display: flex;
+    gap: 10px;
+}
+
+.entrada-chat input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.entrada-chat button {
+    background: #173d65;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.entrada-chat button:hover {
+    background: #d6a52a;
+    color: #173d65;
+}
+
+@media (max-width: 600px) {
+    .entrada-chat {
+        flex-direction: column;
+    }
+
+    .conversacion {
+        height: 300px;
+    }
+}
+
+
+/* CORRECCIÓN DEL DISEÑO DEL ASISTENTE */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+}
+
+/* ENCABEZADO INSTITUCIONAL */
+
+header {
+    background-color: #173d65;
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+    border-bottom: 4px solid #d6a52a;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+    color: #f1d58b;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+nav a {
+    color: #173d65;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 9px 16px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: #173d65;
+    color: white;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenedor-asistente {
+    flex: 1;
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.contenedor-asistente h2 {
+    text-align: center;
+    color: #173d65;
+    margin-bottom: 12px;
+}
+
+.contenedor-asistente > p {
+    text-align: center;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #173d65;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .contenedor-asistente {
+        width: 100%;
+        margin: 20px auto;
+    }
+}
+
+
+/* =====================================
+   IDENTIDAD INSTITUCIONAL GVAA
+===================================== */
+
+:root {
+    --azul-institucional: #173d65;
+    --azul-secundario: #285c8c;
+    --dorado: #d6a52a;
+    --fondo: #f1f5fa;
+    --blanco: #ffffff;
+}
+
+/* FONDO GENERAL */
+
+body {
+    background-color: var(--fondo);
+}
+
+/* ENCABEZADOS INSTITUCIONALES */
+
+.encabezado,
+body > header {
+    background: linear-gradient(
+        135deg,
+        #102f50,
+        #285783,
+        #173d65
+    );
+    border-bottom: 5px solid var(--dorado);
+    position: relative;
+    overflow: hidden;
+}
+
+/* DETALLES DECORATIVOS DEL ENCABEZADO */
+
+.encabezado::before,
+body > header::before {
+    content: "✦";
+    position: absolute;
+    left: 35px;
+    top: 25px;
+    color: #d6a52a;
+    font-size: 35px;
+    opacity: 0.55;
+}
+
+.encabezado::after,
+body > header::after {
+    content: "✦";
+    position: absolute;
+    right: 35px;
+    top: 25px;
+    color: #d6a52a;
+    font-size: 35px;
+    opacity: 0.55;
+}
+
+/* DISTINTIVO INSTITUCIONAL */
+
+.institucion h1::before {
+    content: "GVAA";
+    display: block;
+    width: 65px;
+    height: 65px;
+    line-height: 65px;
+    margin: 0 auto 12px;
+    border: 2px solid var(--dorado);
+    border-radius: 50%;
+    color: #f1d58b;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* NAVEGACIÓN */
+
+.menu,
+nav {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.menu a,
+nav a {
+    transition: 0.3s;
+}
+
+.menu a:hover,
+nav a:hover {
+    background-color: var(--dorado);
+    color: #173d65;
+}
+
+/* TÍTULOS DECORATIVOS */
+
+.bienvenida h2,
+.titulo-calendario h2,
+.contenedor-asistente h2 {
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.bienvenida h2::after,
+.titulo-calendario h2::after,
+.contenedor-asistente h2::after {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 4px;
+    background: var(--dorado);
+    margin: 12px auto 0;
+    border-radius: 5px;
+}
+
+/* TARJETAS */
+
+.tarjeta,
+.chat,
+.calendario,
+.informacion-fecha {
+    border: 1px solid #e0e7ef;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(23,61,101,0.13);
+}
+
+/* ICONOS EDUCATIVOS */
+
+.icono {
+    background: #eaf0f7;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+}
+
+/* BOTONES */
+
+.boton,
+.entrada-chat button {
+    border: 1px solid var(--dorado);
+    transition: 0.3s;
+}
+
+.boton:hover,
+.entrada-chat button:hover {
+    background: var(--dorado);
+    color: var(--azul-institucional);
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    border-top: 4px solid var(--dorado);
+    background: linear-gradient(
+        135deg,
+        #102f50,
+        #173d65
+    );
+    position: relative;
+}
+
+/* DETALLE DORADO */
+
+footer p:first-child {
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .encabezado::before,
+    .encabezado::after,
+    body > header::before,
+    body > header::after {
+        display: none;
+    }
+
+    .institucion h1::before {
+        width: 55px;
+        height: 55px;
+        line-height: 55px;
+    }
+}
+
+
+/* =====================================
+   CORRECCIÓN DEFINITIVA DEL ENCABEZADO
+===================================== */
+
+/* Encabezado de la página principal */
+header.encabezado {
+    background: linear-gradient(
+        135deg,
+        #102f50,
+        #285783,
+        #173d65
+    ) !important;
+
+    color: white !important;
+    border-bottom: 5px solid #d6a52a;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+/* Encabezado del asistente */
+body > header:not(.encabezado) {
+    background: linear-gradient(
+        135deg,
+        #102f50,
+        #285783,
+        #173d65
+    ) !important;
+
+    color: white !important;
+    text-align: center;
+    padding: 25px 15px;
+    border-bottom: 5px solid #d6a52a;
+}
+
+/* Títulos del encabezado */
+header h1,
+header h2,
+header p {
+    color: white !important;
+}
+
+/* Menú de navegación */
+nav,
+.menu {
+    background-color: #ffffff !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+/* Botones de navegación */
+nav a,
+.menu a {
+    display: inline-block !important;
+    background-color: #173d65 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: bold;
+    padding: 11px 20px;
+    border-radius: 7px;
+    border: 1px solid #d6a52a;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Efecto al pasar el cursor */
+nav a:hover,
+.menu a:hover {
+    background-color: #d6a52a !important;
+    color: #173d65 !important;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 600px) {
+    nav a,
+    .menu a {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+}
+
+
+/* ESCUDO INSTITUCIONAL GVAA */
+
+
+.escudo-institucional {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+    background: white;
+    border: 3px solid #d6a52a;
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.20);
+}
+
+
+/* TÍTULO INSTITUCIONAL */
+
+.institucion h1 {
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.institucion h2 {
+    color: #f1d58b;
+    font-size: 27px;
+}
+
+.institucion p {
+    color: white;
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .escudo-institucional {
+        width: 85px;
+        height: 85px;
+    }
+
+    .institucion h2 {
+        font-size: 20px;
+    }
+}
+

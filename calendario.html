@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendario Cívico | General Vicente Anda Aguirre</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        
+<div class="institucion">
+
+    
+<img
+    src="img/escudo-gvaa.jpg"
+    alt="Escudo de la Unidad Educativa General Vicente Anda Aguirre"
+    class="escudo-institucional"
+>
+
+
+    <h1>UNIDAD EDUCATIVA</h1>
+
+    <h2>GENERAL VICENTE ANDA AGUIRRE</h2>
+
+    <p>Conociendo nuestra historia y cultura</p>
+
+</div>
+
+            <h1>UNIDAD EDUCATIVA</h1>
+            <h2>GENERAL VICENTE ANDA AGUIRRE</h2>
+            <p>Conociendo nuestra historia y cultura</p>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="calendario.html">Calendario Cívico</a>
+            <a href="asistente.html">Asistente IA</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-calendario">
+
+        <section class="titulo-calendario">
+            <h2>Calendario Cívico Interactivo</h2>
+            <p>
+                Explora las fechas importantes del Ecuador
+                y del mundo.
+            </p>
+        </section>
+
+        <section class="calendario">
+
+            <div class="navegacion-meses">
+
+                <button id="anterior" aria-label="Mes anterior">
+                    ❮
+                </button>
+
+                <h2 id="nombre-mes">Enero</h2>
+
+                <button id="siguiente" aria-label="Mes siguiente">
+                    ❯
+                </button>
+
+            </div>
+
+            <p class="instruccion">
+                Utiliza las flechas o los botones para cambiar de mes.
+            </p>
+
+            <div class="etiqueta-dias">
+    DÍAS DEL MES
+</div>
+
+            <div id="dias-calendario" class="dias-calendario">
+            </div>
+
+            <div class="leyenda">
+                <span class="punto"></span>
+                <span>Fecha importante</span>
+            </div>
+
+        </section>
+
+        <section class="informacion-fecha" id="informacion-fecha">
+            <h3>Fechas conmemorativas</h3>
+            <p>
+                Selecciona una fecha señalada para conocer
+                su historia y significado.
+            </p>
+        </section>
+
+        <div class="volver">
+            <a href="index.html" class="boton">Volver al inicio</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Unidad Educativa General Vicente Anda Aguirre</p>
+        <p>Proyecto educativo digital</p>
+    </footer>
+
+    <script src="js/calendario.js"></script>
+
+</body>
+</html>
+
